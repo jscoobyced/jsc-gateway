@@ -9,7 +9,8 @@ export const authPlugin = fp(async (fastify) => {
   fastify.decorate(
     'authenticate',
     async (request: FastifyRequest, reply: FastifyReply) => {
-      const auth = request.headers.authorization
+      const authHeader = request.headers['jsc-authorization']
+      const auth = Array.isArray(authHeader) ? authHeader[0] : authHeader
 
       if (!auth?.startsWith('Bearer ')) {
         reply.code(401).send({ error: 'Missing token' })

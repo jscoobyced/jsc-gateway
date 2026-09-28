@@ -84,8 +84,8 @@ describe('authPlugin', () => {
 
     await authenticate(
       {
-        headers: { authorization: 'Bearer bad-token' },
-      } as FastifyRequest,
+        headers: { 'jsc-authorization': 'Bearer bad-token' },
+      } as unknown as FastifyRequest,
       reply as never,
     )
 
@@ -108,8 +108,8 @@ describe('authPlugin', () => {
 
     await authenticate(
       {
-        headers: { authorization: 'Bearer token' },
-      } as FastifyRequest,
+        headers: { 'jsc-authorization': 'Bearer token' },
+      } as unknown as FastifyRequest,
       reply as never,
     )
 
@@ -123,8 +123,8 @@ describe('authPlugin', () => {
     }))
     const reply = buildReply()
     const request = {
-      headers: { authorization: 'Bearer good-token' },
-    } as AuthenticatedRequest
+      headers: { 'jsc-authorization': 'Bearer good-token' },
+    } as unknown as AuthenticatedRequest
 
     await authenticate(request, reply as never)
 
@@ -146,8 +146,8 @@ describe('authPlugin', () => {
     }))
     const reply = buildReply()
     const request = {
-      headers: { authorization: 'Bearer array-token' },
-    } as AuthenticatedRequest
+      headers: { 'jsc-authorization': 'Bearer array-token' },
+    } as unknown as AuthenticatedRequest
 
     await authenticate(request, reply as never)
 
@@ -168,8 +168,8 @@ describe('authPlugin', () => {
     }))
     const reply = buildReply()
     const request = {
-      headers: { authorization: 'Bearer another-token' },
-    } as AuthenticatedRequest
+      headers: { 'jsc-authorization': 'Bearer another-token' },
+    } as unknown as AuthenticatedRequest
 
     await authenticate(request, reply as never)
 

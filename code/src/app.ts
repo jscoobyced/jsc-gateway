@@ -7,7 +7,7 @@ import { proxyPlugin } from './plugins/proxy.js'
 import { rateLimitPlugin } from './plugins/rateLimit.js'
 
 const publicJwks = JSON.parse(
-  readFileSync(new URL(env.JWT_PUBLIC_KEY_PATH, import.meta.url), 'utf8'),
+  readFileSync(env.JWT_PUBLIC_KEY_PATH, 'utf8'),
 ) as { keys: JWK[] }
 
 const [publicJwk] = publicJwks.keys
