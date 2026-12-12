@@ -1,22 +1,22 @@
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 # Install dependencies
 RUN apk update && apk upgrade
 
-# Install corepack and set yarn to stable version
-RUN corepack enable
-RUN yarn set version classic
+# Upgrade npm and Install pnpm
+RUN npm install -g npm@latest
+RUN npm install -g pnpm@latest-11
 
 WORKDIR /app
 
 # Build frontend
 COPY code/ ./
 
-RUN yarn --cwd code install
-RUN yarn --cwd code build
+RUN pnpm --dir . install
+RUN pnpm --dir . build
 
 # Production image
-FROM node:24-alpine
+FROM node:26-alpine
 
 COPY --from=builder /app/dist /app/
 COPY --from=builder /app/node_modules /app/node_modules

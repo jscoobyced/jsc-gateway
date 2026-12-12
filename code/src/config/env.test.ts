@@ -38,7 +38,7 @@ describe('env config', () => {
     expect(config).toHaveBeenCalledWith({ quiet: true })
     expect(env.PORT).toBe(3000)
     expect(env.JWT_ALGORITHM).toBe('RS256')
-    expect(env.JWT_TOKEN_EXPIRY).toBe('15m')
+    expect(env.JWT_TOKEN_EXPIRY).toBe('1500m')
     expect(env.RATE_LIMIT_MAX).toBe(100)
     expect(env.RATE_LIMIT_TIME_WINDOW).toBe(60000)
     expect(env.ENABLE_WEBSOCKET_PROXY).toBe(false)

@@ -5,7 +5,7 @@ JSC Gateway is a Fastify and TypeScript reverse proxy that sits in front of one 
 [![Build](https://github.com/jscoobyced/jsc-gateway/actions/workflows/build.yml/badge.svg)](https://github.com/jscoobyced/jsc-gateway/actions/workflows/build.yml)
 [![codecov](https://codecov.io/gh/jscoobyced/jsc-gateway/graph/badge.svg?token=QPZCDPBPAH)](https://codecov.io/gh/jscoobyced/jsc-gateway)
 
-> **Package manager rule:** always use **Yarn** in this project. Do **not** use npm.
+> **Package manager rule:** always use **pnpm** in this project. Do **not** use npm.
 
 ## What the application does
 
@@ -55,14 +55,14 @@ When authentication succeeds, the gateway forwards these headers to the upstream
 ## Prerequisites
 
 - Node.js 20 or newer
-- Yarn
+- pnpm
 
 ## Getting started
 
 1. Install dependencies:
 
    ```bash
-   yarn install
+   pnpm install
    ```
 
 2. Copy the environment file:
@@ -82,20 +82,20 @@ When authentication succeeds, the gateway forwards these headers to the upstream
 5. Start the gateway in development mode:
 
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
-## Available Yarn scripts
+## Available pnpm scripts
 
 | Command                                       | Description                                  |
 | --------------------------------------------- | -------------------------------------------- |
-| `yarn dev`                                    | Run the gateway in watch mode                |
-| `yarn build`                                  | Compile TypeScript into `dist/`              |
-| `yarn start`                                  | Run the compiled application                 |
-| `yarn lint`                                   | Run ESLint                                   |
-| `yarn format`                                 | Format the codebase                          |
-| `yarn generate-keys`                          | Generate the public and private signing keys |
-| `yarn generate-token <sub> "<scope1,scope2>"` | Generate a test JWT                          |
+| `pnpm dev`                                    | Run the gateway in watch mode                |
+| `pnpm build`                                  | Compile TypeScript into `dist/`              |
+| `pnpm start`                                  | Run the compiled application                 |
+| `pnpm lint`                                   | Run ESLint                                   |
+| `pnpm format`                                 | Format the codebase                          |
+| `pnpm generate-keys`                          | Generate the public and private signing keys |
+| `pnpm generate-token <sub> "<scope1,scope2>"` | Generate a test JWT                          |
 
 ## Environment variables
 
@@ -156,7 +156,7 @@ The gateway includes a helper script for generating signing keys.
 Run:
 
 ```bash
-yarn generate-keys
+pnpm generate-keys
 ```
 
 What it does:
@@ -174,13 +174,13 @@ Use the token helper script to create a signed JWT for local testing.
 Syntax:
 
 ```bash
-yarn generate-token <subject> "<scope1,scope2>"
+pnpm generate-token <subject> "<scope1,scope2>"
 ```
 
 Examples:
 
 ```bash
-yarn generate-token alice "read:my-api,admin"
+pnpm generate-token alice "read:my-api,admin"
 ```
 
 The script:
@@ -200,11 +200,11 @@ Authorization: Bearer <your-token>
 
 A typical local workflow is:
 
-1. install dependencies with Yarn
+1. install dependencies with pnpm
 2. configure `.env`
-3. run `yarn generate-keys`
-4. start the gateway with `yarn dev`
-5. create a token with `yarn generate-token alice "read:my-api,admin"`
+3. run `pnpm generate-keys`
+4. start the gateway with `pnpm dev`
+5. create a token with `pnpm generate-token alice "read:my-api,admin"`
 6. call the protected routes using the generated bearer token
 
 ## License
